@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Temp Number (Crash-free)</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    input, button { padding: 8px; margin: 4px; border-radius: 5px; }
+    pre { background:#f4f4f4; padding:10px; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <h2>Temporary Number Demo (Crash-free)</h2>
+
+  <div>
+      <button onclick="getNumber()">Get Number</button>
+  </div>
+
+  <pre id="numberDisplay">—</pre>
+
+  <div>
+      <label>Order ID: <input type="text" id="orderId"></label>
+      <button onclick="getSMS()">Get SMS</button>
+      <button onclick="cancelNumber()">Cancel Number</button>
+  </div>
+
+  <pre id="smsDisplay">—</pre>
+
+  <script>
+  const base = '/api';
+
+  function getNumber() {
+      fetch(base + '/getNumber')
+          .then(r => r.text())
+          .then(t => document.getElementById('numberDisplay').textContent = t)
+          .catch(e => alert('Error: ' + e));
+  }
+
+  function getSMS() {
+      const id = document.getElementById('orderId').value.trim();
+      if(!id) { alert('Paste order ID'); return; }
+      fetch(base + '/getSMS?id=' + encodeURIComponent(id))
+          .then(r => r.text())
+          .then(t => document.getElementById('smsDisplay').textContent = t)
+          .catch(e => alert('Error: ' + e));
+  }
+
+  function cancelNumber() {
+      const id = document.getElementById('orderId').value.trim();
+      if(!id) { alert('Paste order ID'); return; }
+      fetch(base + '/cancelNumber?id=' + encodeURIComponent(id))
+          .then(r => r.text())
+          .then(t => document.getElementById('smsDisplay').textContent = t)
+          .catch(e => alert('Error: ' + e));
+  }
+  </script>
+</body>
+</html>
